@@ -7,7 +7,7 @@ const Head = ({ meta }: { meta: { title: string; description: string; image: str
   // Get router
   const router = useRouter()
   const canonicalUrl = (
-    `https://hansglz.com` + (router.asPath === '/' ? '' : router.asPath)
+    `https://www.hansglz.com` + (router.asPath === '/' ? '' : router.asPath)
   ).split('?')[0]
 
   // Get Current Title
@@ -49,7 +49,7 @@ const Head = ({ meta }: { meta: { title: string; description: string; image: str
       <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#6fa8dc" />
 
       {/* SEO : RSS */}
-      <link rel="feed" href="/index.xml" type="application/rss+xml" title={Site} />
+      <link rel="feed" href="/feed.xml" type="application/rss+xml" title={Site} />
     </>
   )
 }

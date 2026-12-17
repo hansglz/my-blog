@@ -13,8 +13,8 @@ async function generate() {
   try {
     const feed = new RSS({
       title: "Hans's Blog",
-      site_url: 'https://hansglz.com',
-      feed_url: 'https://hansglz.com/feed.xml',
+      site_url: 'https://www.hansglz.com',
+      feed_url: 'https://www.hansglz.com/feed.xml',
     })
 
     const dirPath = join('./pages/posts')
@@ -26,7 +26,7 @@ async function generate() {
 
       feed.item({
         title: frontmatter.data.title,
-        url: `/posts/${post.replace(/\.mdx?/, '')}`,
+        url: `https://www.hansglz.com/posts/${post.replace(/\.mdx?/, '')}`,
         date: frontmatter.data.date,
         description: frontmatter.data.description,
         author: frontmatter.data.author,
