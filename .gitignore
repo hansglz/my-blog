@@ -33,3 +33,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Reassembled GR86 downloads
+/public/gr86/GR86-AT-R1-wall-pressure.zip
+/public/gr86/GR86-Ventus-OpenFOAM.zip
+/public/gr86/*.zip.tmp-*
+
+# Extracted GR86 figures, web fonts and report
+/public/gr86/fields/*.png
+/public/gr86/vendor/*.woff
+/public/gr86/fields/GR86-Ventus-Engineering.pdf

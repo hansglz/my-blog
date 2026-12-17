@@ -1,0 +1,41 @@
+---
+type: page
+title: GR86
+date: 2026-12-16
+description: Explore the GR86 in OpenFOAM. Compare the factory duckbill, ADRO wing, front splitter and Verus Ventus packages using interactive pressure maps and axle loads.
+image: https://www.hansglz.com/gr86/fields/adrothree.png
+---
+
+# GR86 Aero Lab
+
+My GR86 came with a duckbill on the trunk. When I added a swan-neck wing, I wanted to know what happened to the air between them. Would the car gain more downforce if I removed the duckbill?
+
+<a href="/gr86/ventus#duckbill" className="aero-field">
+  <img src="/gr86/fields/adrothree.png" width="1680" height="560" alt="Open the duckbill comparison. Centerline airspeed around the GR86 with an ADRO wing, a duckbill and Ventus 3 body hardware." />
+</a>
+
+<small>Centerline airspeed at 100 mph. Blue shows slower air, yellow and red show faster air, and black marks the car.</small>
+
+## Explore the simulations
+
+- <a href="/gr86/ventus">Verus Ventus 1, 2 and 3</a> — Compare complete kits, individual parts and combinations that keep the ADRO. Switch between the two cars in each test and inspect the axle loads.
+- <a href="/gr86/at-r1">ADRO wing clearance</a> — Try 45, 75 and 115 mm between the duckbill and wing. See how the airflow changes at the center of the trunk.
+- <a href="/gr86/generic">Generic wing and duckbill</a> — Compare a second wing shape with and without the lip. Separate the force on the wing from the force on the car.
+- <a href="/gr86/splitter">Front splitter and rear wing</a> — Start with a bare car and see how pressure changes when you add either part or both.
+
+## What surprised me
+
+The wing itself lost downforce with the duckbill installed, yet the whole car gained downforce. In the <a href="/gr86/ventus#duckbill">matched four-case test</a> at 100 mph, the change on the wing was about −36 lbf. The rest of the car gained about 62 lbf, leaving a net gain of 26 lbf.
+
+That result applies to a reconstructed ADRO wing at an estimated 75 mm clearance on a car with Ventus 3 body hardware and a closed hood. The other studies use different floors and baselines, so compare setups within each study.
+
+## How to read the numbers
+
+I used OpenFOAM with a moving road, rotating wheels and zero yaw. The maps show calculated flow fields. Force changes include pressure only. The speed control scales the 100 mph results by speed squared.
+
+The body started with a [scan preview](https://huggingface.co/datasets/iamdyeus/Vehicle-Scan-Preview-Meshes). The floor, spoiler and wing sections are approximations. Changing the estimated wing height was enough to reverse one mount comparison. Use the results to explore those interactions, and refer to the manufacturer’s data for complete packages.
+
+- <a href="/gr86/fields/GR86-Ventus-Engineering.pdf">Read the engineering report</a>
+- <a href="/gr86/fields/comparisons.csv" download>Download all 36 Ventus comparisons</a>
+- <a href="/gr86/GR86-Ventus-OpenFOAM.zip" download>Download the Ventus study, solver inputs and pressure surfaces</a>
+- <a href="/gr86/ventus#sources">See the product pages, manuals and sources</a>

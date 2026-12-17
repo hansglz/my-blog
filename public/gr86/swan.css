@@ -1,0 +1,174 @@
+body{font-size:1rem}
+.clearance{padding:clamp(15px,2.3vh,24px) 0;border-bottom:1px solid var(--line)}
+#seeGap{font-size:.8125rem;color:var(--accent);gap:5px}#seeGap svg{width:16px;height:16px}
+.gaps{width:100%;display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;background:#0b111a}
+.gaps button{padding-inline:0;font-size:.875rem}
+#gapnote{color:#a6b9ce;font-size:.7875rem;line-height:1.5;margin-top:8px}
+.rearLab .parts button:first-of-type{margin:0}
+.rearLab .parts button{margin-top:11px}
+#legend{background:rgba(8,16,27,.84);box-shadow:0 0 0 1px #617d9c35;border-radius:10px;backdrop-filter:blur(15px);padding:10px 14px;width:clamp(236px,30%,308px);max-width:none;line-height:1.3}
+#section{position:absolute;inset:calc(var(--inset) + 112px) var(--inset) calc(2 * var(--inset) + 123px);display:grid;place-items:center;container-type:size}
+#cut{position:relative;width:min(100cqw,177.71cqh);aspect-ratio:606/341;border-radius:12px;box-shadow:0 0 0 1px #57748e63,0 15px 40px #06112240;isolation:isolate;overflow:hidden}
+#cellsPlot,#cutPlot{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cutPlot{font-family:DM,sans-serif;font-weight:700;letter-spacing:-.2px}
+#vectors{padding:0 13px;height:36px;color:#b6c7da;font-size:.8125rem;border-radius:8px}
+#vectors[aria-pressed=true]{color:#6aeed7;border-color:#265f5b}
+#cutstat{font-size:.875rem;color:#b4c8da;text-align:right;line-height:1.8;letter-spacing:-.15px}
+#cutstat b{color:#7fe7db;font-family:Mono,monospace;font-weight:400}
+.cutMode .lower{align-items:center}
+.cutMode #legend{background:none;box-shadow:none;padding-left:0;backdrop-filter:none}
+#gapFields button{min-height:28px;font-size:.8125rem}
+#context{line-height:1.35;letter-spacing:-.2px}
+.rearLab #context>div b{font-size:1rem}
+.rearLab .analysis{width:min(678px,96vw)}
+.rearLab .analysis h3:first-child{margin-top:0}
+.rearLab .analysis .jump{font-size:.875rem;text-decoration-line:underline;text-underline-offset:4px;text-decoration-color:#3c646b;color:#9fe8dd;padding:3px 0;text-align:left}
+.rearLab .analysis .jump:hover{color:#fff}
+.rearLab .analysis .here{color:#76f3db;background:#173235}
+.rearLab .analysis td,.rearLab .analysis th{padding:10px 10px}
+.rearLab .analysis .effectMain{justify-content:space-between;gap:15px}
+.rearLab .analysis .distrow{grid-template-columns:134px 1fr 84px;line-height:32px}
+.analysisTabs.choices{width:100%;margin:12px 0}
+.across{width:100%;font:14px Mono,monospace;fill:#acbccf;margin:6px 0 10px}
+.sheetbody table{margin:8px 0 18px}
+.sheetbody .mainbtn{margin-top:14px}
+.rearLab .speed{display:grid;grid-template-columns:1fr max-content;align-items:center;column-gap:8px}
+.speed .row{display:contents}
+.speed .reading{grid-area:1/2;font-size:1.75rem;margin:0;justify-self:end;padding-right:113px}
+.speed .reading span{display:none}
+.speed .switches{grid-area:1/2;justify-self:end;position:relative;z-index:2}
+.speed input,.speed .endpoints{grid-column:1/-1}
+.speed input{margin-top:6px}
+.speed .endpoints{font-size:.75rem}
+@media(min-width:851px){
+  main{grid-template-columns:minmax(0,1fr) clamp(350px,27vw,420px)}
+  .rearLab .setup,.rearLab .parts,.rearLab .speed,.rearLab .result,.clearance{padding-block:clamp(12px,calc((100dvh - 688px) * .095),29px)}
+  .rearLab .parts button{min-height:46px}
+  .rearLab .numbers{margin-block:clamp(10px,1.4vh,18px)}
+  .rearLab #context{padding:10px 12px;margin-bottom:13px}
+  .rearLab h2{font-size:1.375rem}
+}
+@media(min-width:851px) and (max-height:818px){
+  .rearLab .setup,.rearLab .parts,.rearLab .speed,.rearLab .result,.clearance{padding-block:clamp(8px,calc((100dvh - 650px) * .07),13px)}
+  .rearLab .numbers{margin:9px 0}
+  .rearLab .val{font-size:1.625rem;margin-top:0}
+  .rearLab .parts button{min-height:40px;margin-top:6px}
+  .rearLab .hardware{height:40px}
+  .rearLab .delta{font-size:.75rem;margin-top:1px}
+  .rearLab #context{padding:7px 10px;margin-bottom:10px}
+  .rearLab #context>div:first-child{margin-bottom:2px}
+  #gapnote{margin-top:5px}
+  .gaps{margin-top:8px}
+  .rearLab #disclaimer{margin:9px 0 3px}
+  .speed .reading{font-size:1.6rem}
+  .gaps button{min-height:31px}
+}
+@media(min-width:1250px){.modes button{font-size:.875rem}}
+@media(min-width:851px) and (max-width:1030px){
+  #legend{width:43%;font-size:.8125rem}
+  .camera button{padding-inline:7px}
+  .modes button{padding-inline:9px}.modes i{display:none}
+  #geoModes button{padding-inline:9px}
+  .rearLab .lower #legend{max-width:calc(100% - 222px)}
+  #legend em{display:none}
+}
+@media(max-width:850px){
+  .clearance{grid-column:1/-1}
+  .rearLab #stage:not(.big){height:clamp(390px,56svh,560px)}
+  .studySwitch{gap:14px}
+  .speed,.parts{align-self:center}
+  #section{inset:calc(var(--inset) + 105px) var(--inset) calc(var(--inset) + 116px)}
+}
+@media(max-width:718px){
+  .modes button{padding-inline:11px}
+  .camera button{padding-inline:8px}
+}
+@media(max-width:595px){
+  .rearLab #stage:not(.big){height:clamp(370px,51svh,500px)}
+  .studySwitch{gap:12px;margin-left:auto}
+  .actions{margin-left:13px}
+  .modes i{display:none}.modes button{font-size:.8125rem;padding-inline:10px}
+  .rearLab .camera button{padding-inline:6px;font-size:.75rem}
+  #legend{padding:8px;font-size:.75rem;border-radius:8px;line-height:1.25}
+  .rearLab #legend{max-width:calc(100% - 209px)}
+  .rearLab .key{font-size:.6875rem;margin-top:5px;gap:5px}
+  .rearLab .ticks{font-size:.625rem}
+  #detail i{display:none}
+  #geoModes button{font-size:.75rem;padding-inline:9px}
+  #gapFields button{min-height:25px;font-size:.75rem}
+  #vectors{height:32px;font-size:.75rem}
+  #section{inset:calc(var(--inset) + 83px) var(--inset) calc(var(--inset) + 100px)}
+  #cutstat{font-size:.75rem}
+  .rearLab .cutMode #legend{max-width:49%;padding-right:0}
+  .rearLab .analysis th,.rearLab .analysis td,.rearLab .analysis td:not(:first-child),.rearLab .analysis .jump{font-size:.75rem;padding:9px 3px}
+  .rearLab .analysis .jump{padding:2px 0}
+  .rearLab .analysis .distrow{grid-template-columns:112px 1fr 72px}
+  .rearLab .analysis .smallprint{font-size:.875rem}
+  .rearLab .analysis .effectMain>div{align-items:start}
+  .rearLab .analysis .effectMain>div b{font-size:1.25rem}
+  .rearLab .analysisTabs button{font-size:.8125rem}
+  .rearLab .analysis .metaLine{font-size:.8125rem}
+  .rearLab .delta,.rearLab .parts small{font-size:.75rem}
+  .rearLab #context{font-size:.875rem}
+  .rearLab .parts button{font-size:.9375rem}
+  .rearLab .setup{padding-block:10px}
+  .clearance{padding-block:12px}
+  .rearLab #quick{margin-right:14px}
+  .gaps{margin-top:9px}
+  .gaps button{font-size:.875rem;min-height:34px}
+  #gapnote{margin-top:6px}
+}
+@media(max-width:410px){
+  .modes button{padding-inline:8px}
+  .rearLab .camera button{padding-inline:5px}
+  .rearLab #legend{max-width:calc(100% - 192px)}
+  .studySwitch{gap:10px}
+}
+@media(max-width:375px){
+  .modes button{padding-inline:7px;font-size:.75rem}
+  .rearLab #legend{max-width:calc(100% - 183px);font-size:.6875rem}
+  .rearLab .camera button{font-size:.6875rem}
+  .rearLab .ticks{font-size:.5625rem}
+  .actions{margin-left:7px;gap:3px}
+  .actions button,.actions button:last-child{width:31px}
+  .studySwitch{gap:8px}
+  .rearLab #quick i{display:none}
+  .speed .reading{padding-right:101px}
+  .switches button{padding-inline:8px}
+}
+@media(max-width:350px){
+  .rearLab header h1 img{display:none}
+  #geoModes button,#gapFields button{padding-inline:6px}
+  .modes button{padding-inline:6px}
+  .rearLab .camera button{padding-inline:4px}
+  .rearLab #legend{max-width:calc(100% - 171px)}
+  .rearLab .analysis th,.rearLab .analysis td,.rearLab .analysis td:not(:first-child),.rearLab .analysis .jump{font-size:.6875rem;padding-inline:1px}
+  .speed .reading{font-size:1.35rem}
+}
+#under{padding:0 13px;border-radius:8px;font-size:.8125rem;color:#d9e7f1;height:36px}
+#under[aria-pressed=true]{color:var(--accent);background:#163737}
+#underkey{padding:10px 14px;font: .875rem DM;color:#cfe5f7}
+@media(max-width:1070px) and (min-width:851px){.aux:has(#under:not([hidden])) #detail{display:none}}
+@media(max-width:625px){
+  .aux:has(#under:not([hidden])) #detail{display:none}
+  #under{height:31px;font-size:.75rem;padding:0 10px}
+  #underkey{font-size:.75rem;padding:7px 9px;max-width:44%}
+  .rearLab .underMode #legend{max-width:52%}
+}
+@media(max-width:365px){
+  .aux:has(#under:not([hidden])) #flow i{display:none}
+  #under{padding-inline:7px}
+}
+#underkey span{font-size:.8125rem;color:#aec7d9}
+#context>div+div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#context span{margin-inline:3px}
+.rearLab .status,.rearLab #legend,.rearLab .key,.rearLab #disclaimer{line-height:1.4}
+@media(min-width:851px) and (min-height:819px) {
+ .rearLab .setup,.rearLab .parts,.rearLab .speed,.rearLab .result,.clearance{padding-block:clamp(12px,calc((100dvh - 727px) * .084),27px)}
+}
+@media(max-width:595px){
+ .rearLab .cutMode .lower #legend em{display:inline}
+ .rearLab .analysis .jump{white-space:normal}
+ .rearLab #legend .key{gap:4px}
+ .rearLab #gapnote{font-size:.8125rem}
+}

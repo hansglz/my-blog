@@ -1,0 +1,12 @@
+[
+  {
+    "name": "GR86-AT-R1-wall-pressure.zip",
+    "sha256": "55dbd8e2de1bc3822a7506d6f841ae970f354d781d5cb0372fa248ebc84dabb6",
+    "parts": 6
+  },
+  {
+    "name": "GR86-Ventus-OpenFOAM.zip",
+    "sha256": "d77b004dc1bd20c0a151cafe5656332f08f5bd54905b73c34b56230a7d8eecff",
+    "parts": 19
+  }
+]

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<base href="/gr86/">
+<meta name="description" content="Explore 24 OpenFOAM simulations of the GR86 with Verus Ventus kits, an ADRO wing and a factory-style duckbill. Compare pressure maps and axle loads.">
+<link rel="canonical" href="https://www.hansglz.com/gr86/ventus">
+<meta property="og:title" content="Ventus · GR86 Aero Lab">
+<meta property="og:description" content="Explore 24 OpenFOAM simulations of the GR86 with Verus Ventus kits, an ADRO wing and a factory-style duckbill. Compare pressure maps and axle loads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hansglz.com/gr86/ventus">
+<meta property="og:image" content="https://www.hansglz.com/gr86/fields/adrothree.png">
+<meta name="twitter:card" content="summary_large_image"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1119"><title>Ventus · GR86 Aero Lab</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="ventus.css">
+<link rel="preload" as="fetch" href="fields/parts.bin" crossorigin>
+<style>
+header .home-link{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:inherit}
+header .home-link:hover{color:#54e7cc}
+header .home-link:focus-visible{outline:2px solid #54e7cc;outline-offset:4px}
+</style>
+</head>
+<body>
+<header><div class="logo"><a class="home-link" href="/gr86" title="All studies on Hans’s blog" aria-label="GR86 Aero Lab on Hans’s blog"><img src="mark.svg" width="39" height="33" alt=""><b>GR86</b><span>Aero Lab</span></a></div>
+<nav aria-label="Studies"><a href="/gr86/at-r1">AT-R1</a><a href="/gr86/generic">Generic</a><a href="/gr86/splitter">Splitter</a><a href="/gr86/ventus" aria-current="page">Ventus</a></nav>
+<div class="tools"><a href="/gr86/ventus#sources">Sources</a><a class="outline" href="fields/GR86-Ventus-Engineering.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h8l5 5v15H5V2h1m8 0v6h5M8 12h8M8 16h6"/></svg><span>Report</span> PDF</a></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">2023 GR86 PREMIUM &nbsp; / &nbsp; ZN8</div><h1>Verus Ventus <span>1–3</span></h1></div>
+<div class="speed"><label for="mph">Airspeed</label><input id="mph" type="range" min="40" max="150" step="1" value="100"><output id="speed" for="mph">100 mph</output><div class="strip"><button data-unit="us" aria-pressed="true">US</button><button data-unit="si" aria-pressed="false">SI</button></div></div></div>
+<div id="tabs" class="tabs" role="group" aria-label="Comparison type"><button data-group="0" aria-pressed="true">ADRO mix</button><button data-group="1">Verus kits</button><button data-group="2">Individual parts</button><button data-group="3">Duckbill interaction</button><button data-group="4">Wing height</button><button data-group="5">Hood flow</button></div>
+<div class="lab">
+<div class="view">
+<div class="top"><div class="strip" id="modes"><button data-mode="model" aria-pressed="true">Geometry</button><button data-mode="pressure">Pressure</button><button data-mode="flow">Airspeed</button><button data-mode="gap">Gap</button></div><div class="strip" id="switch"><button data-before="1">Before</button><button data-before="0" aria-pressed="true">After</button></div><button class="outline" id="full" aria-label="Expand viewer" title="Expand viewer"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div>
+<div id="stage">
+<canvas id="car" tabindex="0" aria-label="3D model. Drag or press arrow keys to orbit. Use plus and minus for zoom."></canvas>
+<div id="fields" hidden></div>
+<div id="loading">Reading the solver mesh…</div><div id="probe" hidden></div></div>
+<div id="legend"></div>
+<div id="cam"><div class="strip"><button data-pose="front">Front</button><button data-pose="side">Side</button><button data-pose="rear">Rear</button><button data-pose="floor">Floor</button><button data-pose="wing">Wing</button></div><div class="strip zoom"><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset view">Reset</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+<div class="status"><span id="model"></span><span id="hint">Drag to orbit · Scroll to zoom</span></div>
+</div>
+<section class="result">
+<div class="eyebrow">Independent CFD &nbsp; / &nbsp; Pressure only</div>
+<label for="pair" id="pairlabel">Comparison</label>
+<div class="pick"><select id="pair" aria-labelledby="pairlabel"></select></div>
+<div id="baseline"></div><div id="numbers" aria-live="polite"></div>
+<div id="insight"></div><div id="drift"></div>
+</section>
+</div>
+<section id="parts"><div class="parttitle"><h2>On the model</h2><span id="partinfo">Select a surface to inspect its load.</span></div><div id="chips"></div></section>
+<div id="loads" class="scroll"></div>
+<section id="details" class="grid"></section>
+<section id="compare"><div class="heading"><div><div class="eyebrow">OpenFOAM / Case pairs</div><h2 id="compareTitle"></h2></div><a href="fields/comparisons.csv" download class="outline">Export CSV</a></div><div class="scroll" id="table"></div><p class="small" id="explain"></p></section>
+<section id="oem"><div class="heading"><div><div class="eyebrow">Manufacturer data / vs OEM</div><h2>Complete Verus packages</h2></div><a class="outline" id="report" href="/gr86/ventus#sources" target="_blank" rel="noopener">Verus report · p. 3</a></div>
+<p>Approximate readings from the September 2025 graph at slightly lowered ride height. Each range covers wing adjustment. The ADRO combinations above use a different baseline.</p>
+<div class="scroll" id="published"></div>
+<p class="small">At 80 mph Verus reports that the swan mount increased total V3 downforce by 16.8% at −1° and 6.8% at 12° over the bottom mount. Our assumed heights reverse the ranking. Use the manufacturer data to compare complete kits.</p></section>
+<section id="sources"><div class="heading"><div><div class="eyebrow">14 listings / 15 distinct PDFs / 222 pages</div><h2>Parts &amp; documentation</h2></div><a href="fields/Verus-documents.csv" download class="outline">Source index</a></div>
+<p>Each level shows the changes from the previous one. V3 replaces the HE with one of two UCW wings. Use a part name to view its test or follow the Verus links. “Via Verus” opens the download section of a product page.</p>
+<div id="library"></div>
+<p class="small" id="references"></p></section>
+<details id="method"><summary>Model assumptions, checks &amp; downloads</summary><div class="grid">
+<div><h3>What was simulated</h3><p>Steady OpenFOAM v1912, k–ω SST, half-car symmetry, 100 mph at 1.225 kg/m³, rotating wheel cylinders, moving floor and zero yaw. Forty to 150 mph uses constant coefficients and speed squared. The airspeed maps always show the computed dimensionless field.</p>
+<p>Pressure only. Axle loads include the pitching moment from pressure drag. Six fields at iterations 380–480 are averaged. Independent surface integration agreed within 0.006 N, a check on arithmetic only.</p></div>
+<div><h3>What remains uncertain</h3><p>Approximate scan surface, underfloor pockets, 60 mm lip and photo-derived ADRO AT-R1 wing with an assumed 75 mm gap. Confirm the wing model and measure clearance, incidence and ride heights before relying on a numerical comparison.</p>
+<p>Verus sections use an estimated 6° chord slope. V3 has a sealed hood except in the separate hood experiment. A 10–20 mm surface mesh, first-order transport and no prism layers limit separation prediction. There is no grid independence or on-car validation.</p></div></div>
+<div class="files"><a href="/gr86/GR86-Ventus-OpenFOAM.zip" download>OpenFOAM study &amp; pressure surfaces (64 MB)</a><a href="fields/README.txt">Study notes</a><a href="fields/geometry.txt">Geometry sources</a><a href="fields/loads.csv" download>24 runs</a><a href="fields/interaction.csv" download>Interaction data</a><a href="fields/verus.csv" download>Chart readings</a></div></details>
+<footer>GR86 AERO LAB &nbsp; / &nbsp; ZN8 &nbsp; · &nbsp; <a href="/gr86">Study guide</a> <a href="/">Hans’s blog</a></footer>
+</main><script type="module" src="ventus.js"></script></body></html>

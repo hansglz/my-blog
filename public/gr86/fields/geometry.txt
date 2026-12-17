@@ -1,0 +1,45 @@
+Wing geometry and links
+
+The nominal assembled bounding box including mounting feet is 553 mm
+fore-aft by 1504 mm across by 234 mm tall. ADRO's overall dimensions
+and curved-endplate configuration are specified for SKU A18A10-1501.
+ADRO supplies no dimensioned airfoil in the sources below. The 242 mm
+chord, incidence, inward rolls, sweep, swan-neck openings and fore-aft
+position are estimates. The center leading edge is at x = 4054 mm,
+the trailing edge at 4296 mm. An 8 mm nominal trailing edge and thickened
+small parts improve meshing. The 115 mm mounting cap has a 0.15 mm local
+adjustment for a clean solid union. These surfaces are unsuitable for
+fabrication. The manufacturer downforce claim is not used as a target.
+
+ADRO USA and Japan
+https://adro.com/products/gr86-brz-at-r1-prepreg-carbon-fiber-swan-neck-wing
+https://jp.adro.com/products/at-r1-swan-neck-wing-toyota-gr86-subaru-brz
+Installation reference
+https://drive.google.com/file/d/1mR3ClZtckho960D6kvv-mlMtvIqbpzbD/view?usp=sharing
+Rear view with lip. At 1200 pixels wide, span about 1010 pixels and
+opening about 50 pixels. 1504 x 50 / 1010 gives about 75 mm. Depth and
+view angle bias this estimate. The image does not show a ruler.
+https://adro.com/cdn/shop/files/02_3a4f050a-00cd-4782-b877-da61b3a608b4.jpg?v=1784213421
+Overhead view for visual placement
+https://adro.com/cdn/shop/files/gr86-brz-widebody-kit-birds-eye-view-rear.jpg?v=1784213420
+Support detail
+https://adro.com/cdn/shop/files/gr86-brz-swan-neck-wing.png?v=1784213419
+
+Car and duckbill sources
+
+The preview contains 29,999 triangles. Its filename mixes model codes.
+The exact trim and dimensional accuracy of the preview remain unverified.
+https://huggingface.co/datasets/iamdyeus/Vehicle-Scan-Preview-Meshes/blob/46d4ac354eb7aa0b88925e2847e440e50fc9ed73/obj/toyota-gr86-zd8-r4.obj
+Preview SHA-256
+492a7af2f03bf7daa8e8c3b1e241a3f16158b334b741efad4b0ddd9ec96e1f21
+
+Reference length 4.265 m. The smoothed shell measures about 4.254 m.
+It features simplified wheel wells, mirrors, a sealed front, estimated
+underfloor and cylindrical wheels. All ten cases restore the trunk edge
+with the same loft. The separate tapered spoiler spans 1280 mm, extends
+232 mm fore-aft at the center and rises 60 mm above the center deck edge.
+Toyota lists the Premium spoiler. The accessory drawing and review photos
+provide shape references. They do not supply the exact U.S. part geometry.
+https://www.toyota.com/content/dam/toyota/brochures/pdf/2023/gr86_ebrochure.pdf#page=12
+https://www.trdparts.jp/manual_pdf/gr86/MS342-18007-8.pdf#page=9
+https://www.autotrader.ca/editorial/expert-reviews/toyota/gr86/2022-toyota-gr86-review/

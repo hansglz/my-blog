@@ -1,0 +1,5 @@
+package,min_angle,max_angle,delta_down_low_lbf,delta_down_high_lbf,delta_drag_low_lbf,delta_drag_high_lbf
+Ventus 1,,,20.79,20.79,-15.17,-15.17
+Ventus 2 HE,0,12,158.93,216.73,5.31,26.42
+Ventus 3 UCW bottom,-1,12,221.46,339.71,20.74,62.35
+Ventus 3 UCW swan,-1,12,265.66,365.63,29.02,60.95

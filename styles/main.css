@@ -189,3 +189,11 @@ article.prose pre {
 .nx-block {
   display: table;
 }
+
+/* Keep the GR86 plot proportional inside the blog article. */
+.aero-field img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.55rem;
+}

@@ -13,6 +13,8 @@ const rules = [
   '/posts/kanaut-nishe-goods-1 /posts/kanaut-nishe-merch 301',
   '/index.xml /feed.xml 301',
 ]
+const studies = ['ventus', 'at-r1', 'generic', 'splitter']
+for (const study of studies) publicRoutes.push(`/gr86/${study}`)
 for (const route of publicRoutes.sort()) {
   await access('out' + route + '.html')
   rules.push(route + ' ' + route + '.html 200!')

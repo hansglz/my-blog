@@ -7,5 +7,11 @@ module.exports = {
   generateIndexSitemap: true,
   changefreq: 'daily',
   priority: 1,
+  additionalPaths: async () =>
+    ['ventus', 'at-r1', 'generic', 'splitter'].map(name => ({
+      loc: `/gr86/${name}`,
+      changefreq: 'monthly',
+      priority: 0.8,
+    })),
   exclude: ['/photography/*'],
 }

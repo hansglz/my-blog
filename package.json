@@ -3,10 +3,10 @@
   "author": "Hans Zhang <glzhang23@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "dev": "next",
+    "dev": "node scripts/gr86-archives.mjs && next",
     "build": "next build",
     "start": "next start",
-    "prebuild": "node scripts/gen-rss.mjs",
+    "prebuild": "node scripts/gr86-archives.mjs && node scripts/gen-rss.mjs",
     "postbuild": "next-sitemap --config ./scripts/next-sitemap.config.js",
     "prod": "pnpm prebuild && pnpm build && pnpm postbuild",
     "prepare": "husky install"

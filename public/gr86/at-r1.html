@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="/gr86/">
+<meta name="description" content="Compare three wing clearances over a GR86 duckbill. Inspect centerline airspeed, surface pressure and whole-car effects in OpenFOAM.">
+<link rel="canonical" href="https://www.hansglz.com/gr86/at-r1">
+<meta property="og:title" content="GR86 Aero Lab · AT-R1 clearance study">
+<meta property="og:description" content="Compare three wing clearances over a GR86 duckbill. Inspect centerline airspeed, surface pressure and whole-car effects in OpenFOAM.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hansglz.com/gr86/at-r1">
+<meta property="og:image" content="https://www.hansglz.com/gr86/fields/adrothree.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1119">
+<title>GR86 Aero Lab · AT-R1 clearance study</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="rear.css">
+<link rel="stylesheet" href="swan.css">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<style>@media(max-width:700px){header .studySwitch{gap:12px}header h1 span{display:none}header .studySwitch a{font-size:12px}}@media(max-width:515px){header h1 img{display:none}header .studySwitch{margin-inline:auto;gap:10px}header .actions{margin-left:0;gap:3px}header .actions button{padding:0!important;width:28px!important}header h1 b{font-size:19px}}@media(max-width:390px){header .studySwitch{gap:7px}header .studySwitch a{font-size:11px}header .actions button{width:23px!important}}</style>
+<style>
+header .home-link{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:inherit}
+header .home-link:hover{color:#54e7cc}
+header .home-link:focus-visible{outline:2px solid #54e7cc;outline-offset:4px}
+</style>
+</head>
+<body class="rearLab">
+<header>
+  <h1><a class="home-link" href="/gr86" title="All studies on Hans’s blog" aria-label="GR86 Aero Lab on Hans’s blog"><img src="mark.svg" width="42" height="32" alt=""><b>GR86</b><span>Aero Lab</span></a></h1><div class="studySwitch"><a href="/gr86/at-r1" aria-current="page">AT-R1</a><a href="/gr86/generic">Generic</a><a href="/gr86/splitter">Splitter</a><a href="/gr86/ventus">Ventus</a></div>
+  <div class="actions">
+    <button id="notes" aria-label="Model notes" title="Model notes"><i data-icon="book"></i><span>Model notes</span></button>
+    <button id="export" aria-label="Export CSV" title="Export all setups as CSV" disabled><i data-icon="download"></i><span>Export CSV</span></button>
+  </div>
+</header>
+<main>
+<section id="stage" aria-label="Interactive 3D aerodynamics viewer">
+  <div id="canvas"></div>
+  <div id="section" hidden>
+    <div id="cut"><canvas id="cellsPlot"></canvas><svg id="cutPlot" viewBox="0 0 606 341" role="img" aria-label="Longitudinal section through the middle of the rear wing and trunk, in millimeters"></svg></div>
+  </div>
+  <div class="toprow">
+    <div class="group modes" role="group" aria-label="Field">
+      <button data-mode="geometry" aria-pressed="true"><i data-icon="cube"></i>Geometry</button>
+      <button data-mode="gap" aria-pressed="false"><i data-icon="gap"></i>Gap</button>
+      <button data-mode="pressure" aria-pressed="false"><i data-icon="layers"></i>Pressure</button>
+      <button data-mode="velocity" aria-pressed="false"><i data-icon="wind"></i>Velocity</button>
+
+    </div>
+    <button id="expand" class="square glass" title="Expand viewer" aria-label="Expand viewer"><i data-icon="expand"></i></button>
+  </div>
+  <div class="aux">
+    <div id="gapFields" class="group" role="group" aria-label="Centerline field" hidden><button data-plot="velocity" aria-pressed="true">Speed</button><button data-plot="pressure" aria-pressed="false">Pressure</button><button data-plot="outline" aria-pressed="false">Dimensions</button></div>
+    <button id="vectors" class="glass" aria-pressed="true" hidden>Vectors</button>
+    <div id="stream" class="glass">
+      <button aria-pressed="true" id="flow"><i data-icon="flow"></i>Streamlines</button>
+      <button class="square" id="play" aria-label="Pause streamlines" title="Pause streamlines"><i data-icon="pause"></i></button>
+    </div>
+    <button class="glass" id="detail" aria-pressed="true" title="Show feature lines from the original scan"><i data-icon="edge"></i>Scan edges</button>
+    <button class="glass" id="diff" aria-pressed="false" title="Compare the same setup before and after adding the duckbill">Duckbill Δ</button>
+    <button id="under" class="glass" aria-pressed="false" hidden>Underwing</button>
+    <div id="geoModes" role="group" class="group" aria-label="Geometry source" hidden>
+      <button data-geo="model" aria-pressed="true">Model</button>
+      <button data-geo="distance" aria-pressed="false">Scan distance</button>
+      <button data-geo="raw" aria-pressed="false">Original scan</button>
+    </div>
+  </div>
+  <div id="loading" role="status"><span class="spinner"></span>Loading surface &amp; flow data</div>
+  <div id="probe" hidden></div>
+  <div class="lower">
+    <div id="legend"></div><div id="underkey" class="glass" hidden></div><div id="cutstat" hidden></div>
+    <div class="group camera" role="group" aria-label="Camera presets">
+      <button data-camera="orbit" title="Reset 3D view" aria-pressed="true"><i data-icon="orbit"></i>3D</button>
+      <button data-camera="side" aria-pressed="false">Side</button>
+      <button data-camera="top" aria-pressed="false">Top</button>
+      <button data-camera="tail" aria-pressed="false">Detail</button>
+      <button data-camera="rear" aria-pressed="false">Rear</button>
+    </div>
+    <button id="slice" class="glass" hidden><i data-icon="reset"></i>Recenter slice</button>
+  </div>
+  <div class="status">
+    <span class="solver"><span id="dot"></span>OpenFOAM<span class="div"></span><span id="cells">Loading</span><span class="div"></span><span id="iteration"></span></span>
+    <span class="hint" id="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom</span>
+  </div>
+</section>
+<aside>
+  <div class="setup"><h2>Wing clearance</h2><button id="quick" disabled>Compare <i data-icon="compare"></i></button><button id="reset"><i data-icon="reset"></i>Reset</button></div>
+  <div class="clearance">
+    <div class="row"><label id="gaplabel">Gap above duckbill</label><button id="seeGap" title="Open the centerline section"><i data-icon="gap"></i>Inspect gap</button></div>
+    <div class="group gaps" role="group" aria-labelledby="gaplabel">
+      <button data-gap="45" aria-pressed="false">45 mm</button><button data-gap="75" aria-pressed="true">75 mm</button><button data-gap="115" aria-pressed="false">115 mm</button>
+    </div>
+    <p id="gapnote">75 mm is estimated from the rear photo.</p>
+  </div>
+  <div class="speed">
+    <div class="row"><label for="speed">Air speed</label>
+      <div class="switches" role="group" aria-label="Speed unit"><button data-speed="mph" aria-pressed="true">mph</button><button data-speed="km/h" aria-pressed="false">km/h</button></div>
+    </div>
+    <div class="reading"><output id="air" for="speed">100</output> <span id="airunit">mph</span></div>
+    <input type="range" id="speed" min="20" max="180" value="100" step="1" aria-label="Air speed">
+    <div class="endpoints"><span id="lo">20</span><span id="hi">180</span></div>
+  </div>
+  <div class="parts">
+
+    <button role="switch" aria-checked="true" id="duck">
+      <svg class="hardware" viewBox="0 0 62 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M4 9Q20 21 57 9L46 20Q32 28 14 22Z" fill="currentColor" fill-opacity=".12"/>
+        <path d="M4 9 3 13l11 12q17 6 32-2l12-11-1-3M9 15q19 9 43 0M46 20v3m-32-1v3"/>
+      </svg>
+      <span>Premium duckbill<small>Estimated 60 mm rise</small></span><i class="toggle"></i>
+    </button>
+    <button role="switch" aria-checked="true" id="wing">
+      <svg class="hardware" viewBox="0 0 62 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M3 23q0-6 1-9 1-4 7-5l4-1M59 23q0-6-1-9-1-4-7-5l-4-1M4 14q28 3 54 0v4q-27 3-54 0Z" fill="currentColor" fill-opacity=".15"/><path d="M15 15V9q0-2 2-2l2 2v6M17 19l-1 8m5-8-1 8m-7 0h10M47 15V9q0-2-2-2l-2 2v6M45 19l1 8m-5-8 1 8m7 0H39"/>
+      </svg>
+      <span>AT-R1 wing<small>Photo model · 1,504 mm span</small></span><i class="toggle"></i>
+    </button>
+  </div>
+  <div class="result">
+    <div class="row"><h3>Whole-car loads</h3>
+      <div class="switches" role="group" aria-label="Force unit"><button data-force="N" aria-pressed="true">N</button><button data-force="lbf" aria-pressed="false">lbf</button></div>
+    </div>
+    <div class="numbers" aria-live="polite">
+      <div><div class="force"><i data-icon="arrow"></i>Drag</div><div class="val" id="drag">—</div><div class="delta" id="dragchange"></div></div>
+      <div><div class="force"><i data-icon="arrow" id="vert"></i><span id="zlabel">Lift</span></div><div class="val" id="lift">—</div><div class="delta" id="liftchange"></div></div>
+    </div>
+    <div class="context" id="context" hidden></div>
+    <button id="compare" disabled><i data-icon="compare"></i>Compare gaps &amp; loads</button>
+    <button id="disclaimer"><i data-icon="info"></i><span id="warning">Estimates from a reconstructed model. Pressure only, excluding skin friction.</span></button>
+  </div>
+</aside>
+</main>
+<dialog id="dialog" aria-labelledby="dialogtitle">
+  <div class="dialoghead"><h2 id="dialogtitle"></h2><button class="square" title="Close" aria-label="Close" id="close"><i data-icon="x"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<template id="details">
+  <p class="notice">This is a photo-based reconstruction of the ADRO AT-R1 on a GR86 with an estimated Premium spoiler. OpenFOAM calculated pressure forces on these surfaces. The installed clearance, airfoil and loads on a real car remain unverified.</p>
+  <a class="runfile" href="GR86-AT-R1-study.zip" download><strong>Download the OpenFOAM study</strong><span>Eight setups, two mesh checks, scripts and logs · 3.9 MB ZIP</span></a>
+  <a class="runfile" href="GR86-AT-R1-wall-pressure.zip" download><strong>Download wall pressures for ParaView</strong><span>Six wing cases and two finer meshes · VTP files · 18.3 MB ZIP</span></a>
+  <h3>How I estimated the gap</h3>
+  <p>ADRO lists a 553 × 1,504 × 234 mm assembly with curved endplates for the <a href="https://adro.com/products/gr86-brz-at-r1-prepreg-carbon-fiber-swan-neck-wing" target="_blank" rel="noopener">GR86 / BRZ AT-R1</a>. The <a href="https://jp.adro.com/products/at-r1-swan-neck-wing-toyota-gr86-subaru-brz" target="_blank" rel="noopener">Japanese listing</a> and <a href="https://drive.google.com/file/d/1mR3ClZtckho960D6kvv-mlMtvIqbpzbD/view?usp=sharing" target="_blank" rel="noopener">installation guide</a> help identify the mounts.</p>
+  <p>In the <a href="https://adro.com/cdn/shop/files/02_3a4f050a-00cd-4782-b877-da61b3a608b4.jpg?v=1784213421" target="_blank" rel="noopener">rear photo</a>, the blade spans about 1,010 pixels. The opening at center is about 50 pixels high. Multiplying 1,504 mm by 50 / 1,010 gives roughly 75 mm. The camera angle, perspective and the depth of the two edges limit this estimate. The other gaps are test cases. ADRO has not specified these as adjustment settings.</p>
+  <p>Gap means the vertical distance from the lip crest to the blade underside at the vehicle centerline. I kept the blade angle and fore–aft position fixed, moved it −30 or +40 mm and changed the two uprights to reach it. Each wing-only case keeps the same wing position as its paired case. The label then refers to where the lip would be.</p>
+  <p>I used the <a href="https://adro.com/cdn/shop/files/gr86-brz-widebody-kit-birds-eye-view-rear.jpg?v=1784213420" target="_blank" rel="noopener">overhead view</a> and <a href="https://adro.com/cdn/shop/files/gr86-brz-swan-neck-wing.png?v=1784213419" target="_blank" rel="noopener">mount close-up</a> to estimate the 242 mm center chord, forward sweep at the tips, rolled endplates and pierced swan necks. The nominal model fits the listed overall dimensions, including the mounting feet. The section shape, incidence, mounting position and details are estimates. I thickened the trailing edge to 8 mm to help the coarse mesh resolve it.</p>
+  <h3>Comparison with the published figure</h3>
+  <p>ADRO quotes over 250 lbf at 110 mph. Scaling the 100 mph solution by 1.21 gives about 72 lbf on the wing assembly alone in the 75 mm reference position without the lip, and 22 lbf with it. There is a large discrepancy. ADRO’s product page does not give a matching force definition, spoiler setup, angle or test protocol. I have left the simulation uncalibrated. The results describe sensitivity to the assumed shape. Predicting loads on your car requires better geometry and validation.</p>
+  <h3>The Premium duckbill</h3>  <p><a href="https://www.toyota.com/content/dam/toyota/brochures/pdf/2023/gr86_ebrochure.pdf#page=12" target="_blank" rel="noopener">Toyota’s U.S. brochure</a> lists the color-keyed duckbill as standard on the 2023 Premium. The bare setup still has the upturn built into the metal trunk. The switch adds the separate spoiler.</p>
+  <p>I used the <a href="https://www.trdparts.jp/manual_pdf/gr86/MS342-18007-8.pdf#page=9" target="_blank" rel="noopener">Japanese TRD installation drawing</a> as a shape reference and checked the profile against <a href="https://www.autotrader.ca/editorial/expert-reviews/toyota/gr86/2022-toyota-gr86-review/" target="_blank" rel="noopener">Premium photos</a>. Neither gives a certified U.S. part surface. I estimated 1,280 mm span, 232 mm center depth and 60 mm rise above the bare rear edge. The body, wheel shapes, driving conditions and splitter-free front end stay fixed across all eight cases.</p>
+  <h3>How to read the gap view</h3>
+  <p>The section cuts the car along its centerline. The outline follows the triangulated surfaces. The field uses the adjacent cell values at the symmetry plane. The contour and the snapped mesh can differ slightly. Arrows show the in-plane velocity components at a subset of cell centers, with length proportional to speed. The gap average weights each intersected cell by its vertical length at the crest. It is a line average of speed, so it cannot give the mass flow across the span.</p>
+  <h3>Where the shape comes from</h3>
+  <p>The starting point was the 29,999-triangle preview named <code>toyota-gr86-zd8-r4</code> in <a href="https://huggingface.co/datasets/iamdyeus/Vehicle-Scan-Preview-Meshes" target="_blank" rel="noopener">Vehicle Scan Preview Meshes</a>. Its filename mixes GR86 and ZD8 identifiers. The exact car and trim are unverified. The scan was aligned and its length scaled to Toyota’s <a href="https://toyota.jp/pages/contents/carlineup/archive/gr86/2024-07/pdf/gr86_main_s_202407_202504.pdf#page=9" target="_blank" rel="noopener">4,265 mm specification</a>. Smoothing left a 4,254 mm shell and lowered part of the center of the deck by about 60 mm. The rear aero study restores the trunk edge using cross sections from the scan, before adding the separate lip. The earlier Splitter study retains the older rear deck, so compare setups within each study.</p>
+  <p>The baseline uses a smoothed, symmetric shell. I estimated the missing floor, rear ramp, wheel wells and mirrors, and sealed the grille and vents. The flat floor sits about 130 mm above the road. The rotating tires are 215 mm wide cylinders with a 317 mm radius. Wheel spokes are visual details only.</p>
+  <p>In Pressure, Underwing hides the rest of the car to expose the lower blade. The selected setup and full-car results remain unchanged. Scan edges overlays feature lines from the source mesh for orientation. The solver uses the sealed surface shown under Geometry. Hover over the body or tap it to read the interpolated pressure coefficient.</p>
+  <p>In Geometry, Original scan shows the gaps. Scan distance highlights shell vertices more than 18 mm from the nearest of 900,000 points sampled on the aligned scan. Proximity alone cannot verify accuracy. Tires and optional parts are marked as estimates.</p>
+  <h3>How the cases were run</h3>
+  <p>OpenFOAM v1912, simpleFoam, steady incompressible k–ω SST, 960 iterations per main case. Inflow was 100 mph (44.704 m/s) at zero yaw, with a moving road, rotating wheels, symmetry at the centerline and slip at the far boundaries. Air density was 1.225 kg/m³ and kinematic viscosity was 1.5 × 10⁻⁵ m²/s.</p>
+  <p>Near-surface cell sizes were nominally 20 mm on the body, 10 mm on the duckbill and 5 mm on the wing. The three openings span 6, 9 and 13 cells. The two wingless controls come from the earlier rear study with this same deck and duckbill. The coarse meshes used wall functions, first-order upwind convection and no prism layers. Mesh checks passed. The additional 75 mm pair starts from the matching 960-iteration fields. A smaller target cell size near the lip gives 15 cells across the opening. These two cases run 400 more iterations and use six saved pressures from 200 to 400. There is no full grid convergence study or tunnel validation. The narrow gap, assumed section and unresolved boundary layers make small differences particularly uncertain. The pressure map and force estimates use the mean of six solutions saved at 40-iteration intervals from 760 to 960. The table shows their range. The steady solver still oscillates. These samples show numerical variation. They cannot establish physical time variation or a confidence interval. Streamlines and velocity use iteration 960.</p>
+  <div id="stability"></div><div id="sensNotes"></div>
+  <h3>Reading the results</h3>
+  <p>A second calculation uses polygons and pressure exported by OpenFOAM’s foamToVTK utility. Each VTP file contains cell pressures and pressure forces for one side, averaged over the six samples. Its accompanying check.csv compares the two calculations. Numerical agreement checks the integration only.</p>
+  <p>Forces integrate gauge pressure over the body, wheels and any installed parts and double the half-domain loads. They exclude skin friction. In the comparison, positive numbers in the downforce column mean downforce. Negative numbers mean lift. For the front and rear equivalents, the pressure moment about the front tire contact line includes drag acting above the road. Dividing that moment by the 2.575 m wheelbase gives the rear contribution. These are aerodynamic load equivalents for a vehicle held at constant speed, independent of static weight. Speeds other than 100 mph scale loads with speed squared and velocities linearly. The flow paths and pressure coefficients stay fixed.</p>
+  <p>Pressure color shows Cₚ = (p − p∞) / (½ρU∞²), interpolated onto the shell from nearby wall faces. Velocity shows speed on the longitudinal center plane using smoothed adjacent cell values. Color ramps clip at the displayed limits. The streamlines follow the computed steady velocity field. The animated highlights illustrate direction and use a visual time scale. Duckbill Δ subtracts Cₚ without the duckbill from Cₚ with it on the common body and wing surfaces at the selected wing setting. The added lip is gray because it has no matching surface. This map uses interpolated values. The force totals come from the wall faces themselves.</p>
+  <p><a href="/gr86">All GR86 studies and data</a> · <a href="/">Hans’s blog</a></p>
+  <p class="credits">Rendered with <a href="vendor/LICENSE" target="_blank" rel="noopener">Three.js</a>. Fonts include <a href="vendor/dm-sans.txt" target="_blank" rel="noopener">DM Sans</a>, <a href="vendor/dm-mono.txt" target="_blank" rel="noopener">DM Mono</a> and <a href="vendor/space-grotesk.txt" target="_blank" rel="noopener">Space Grotesk</a>.</p>
+</template>
+<script type="module" src="swan.js"></script>
+</body>
+</html>
