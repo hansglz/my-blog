@@ -1,6 +1,7 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: 'https://hansglz.com',
+  siteUrl: 'https://www.hansglz.com',
+  outDir: process.env.BLOG_STATIC === '1' ? 'out' : 'public',
   generateRobotsTxt: true,
   autoLastmod: true,
   generateIndexSitemap: true,

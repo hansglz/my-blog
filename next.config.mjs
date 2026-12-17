@@ -40,7 +40,10 @@ const securityHeaders = [
   },
 ]
 
+const staticBuild = process.env.BLOG_STATIC === '1'
+
 export default withNextra({
+  ...(staticBuild ? { output: 'export' } : {}),
   reactStrictMode: true,
   cleanDistDir: true,
 
@@ -56,7 +59,7 @@ export default withNextra({
   },
 
   // Security Headers
-  async headers() {
+  headers: staticBuild ? undefined : async function () {
     return [
       {
         source: '/(.*)',
@@ -66,7 +69,7 @@ export default withNextra({
   },
 
   // Fix Routing by Redirecting
-  async redirects() {
+  redirects: staticBuild ? undefined : async function () {
     return [
       {
         source: '/posts/kanaut-nishe-goods-1',
