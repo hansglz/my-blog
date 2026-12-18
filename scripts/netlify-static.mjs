@@ -1,4 +1,5 @@
 // Static exports do not run Next.js server headers or redirects.
+import { createHash } from 'node:crypto'
 import { readFile, writeFile, access } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
@@ -20,7 +21,18 @@ for (const route of publicRoutes.sort()) {
   rules.push(route + ' ' + route + '.html 200!')
 }
 await writeFile('out/_redirects', rules.join('\n') + '\n')
+
+// Allow only the next-themes bootstrap from our export, before edge injection.
+// A changed bootstrap format should be reviewed before publishing.
+const home = await read('out/index.html')
+const themeScripts = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  .map(([, code]) => code)
+  .filter(code => code.includes("localStorage.getItem('theme')") && code.includes('prefers-color-scheme'))
+if (themeScripts.length !== 1) throw new Error('Expected a single next-themes bootstrap in index.html')
+const themeHash = createHash('sha256').update(themeScripts[0]).digest('base64')
+
 await writeFile('out/_headers', `/*
+  Content-Security-Policy: script-src 'self' https://sight.aozaki.cc/app.js 'sha256-${themeHash}'
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
