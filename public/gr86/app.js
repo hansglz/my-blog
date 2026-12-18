@@ -124,6 +124,11 @@ function forces(){
     if(ids.every(i=>meta[i]))topline($('context'),meta,k,S)
     return
   }
+  if($('interaction')&&meta.split&&meta.wing&&meta.kit){
+    const sum=2*base.lift-meta.split.lift-meta.wing.lift, gain=base.lift-meta.kit.lift
+    const fmt=n=>(n*k).toFixed(1)+' '+S.force
+    $('interaction').textContent='Wing × splitter at '+S.mph+' mph · Separate downforce gains total '+fmt(sum)+'. Together they add '+fmt(gain)+' vs baseline. Interaction '+fmt(gain-sum)+'. This result applies only to these four runs.'
+  }
   const delta=(a,b,vertical)=>id==='base'?'':'<strong>'+signed((a-b)*k)+' '+S.force+'</strong> '+(vertical?'lift':'drag')+' vs base'
   $('dragchange').innerHTML=delta(d.drag,base.drag,false)
   $('liftchange').innerHTML=delta(d.lift,base.lift,true)

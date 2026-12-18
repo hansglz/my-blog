@@ -21,3 +21,44 @@ h1,h2{font:700 clamp(2.1rem,3.15vw,3.1rem)/1.15 Space;letter-spacing:-.052em;mar
 #switch{margin-left:auto}#loads{margin:0 0 20px}.scroll table tr.current td:first-child{color:var(--mint)}
 @media(max-width:1015px) and (min-width:871px),(max-width:625px){.top{flex-wrap:wrap}.top #switch{order:3;width:100%;background:none;border:0;padding:0;justify-content:center}.top #switch button{padding:4px 14px;font-size:.83rem}.top #switch[hidden]{display:none}#cam .strip button{padding-inline:6px}}
 @media(max-width:590px){#stage #fields.gap img{max-height:21vw}#stage #fields.gap figcaption{font-size:.72rem}.big #stage #fields.gap img{max-height:26vh}}
+
+#wind{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#probe,#loading{z-index:1}
+button:disabled,button:disabled:hover{opacity:.47;cursor:default;background:none;color:var(--pale)}
+.airnote{font-size:.8rem;color:#c1cede;text-align:center;flex:1}
+#cam .strip button{padding-inline:10px}
+.building{padding:16px}
+.editbar,.choices,#hardware{display:grid;gap:7px}
+.editbar{grid-template-columns:1fr auto auto;margin-bottom:10px}
+.editbar .strip button{flex:1;padding:7px 4px}
+.editbar .outline{padding:6px 9px;font-size:.83rem}
+.choices,#hardware{grid-template-columns:repeat(2,minmax(0,1fr))}
+#builder select{font-size:.91rem;padding:8px 27px 8px 10px}
+#builder .pick:after{right:13px;top:14px}
+#builder label{margin:6px 0 0;font-size:.84rem}
+#hardware{margin-top:10px;gap:5px 7px}
+#hardware label{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;color:#cfdaeb;background:#152130;border:1px solid #2c3b4e;border-radius:7px;padding:6px 9px;font-size:.88rem}
+#hardware input{width:15px;height:15px;flex:none}
+#hardware label:has(:checked){background:#143335;color:#96f6e5;border-color:#245c58}
+#hardware label:hover{border-color:#5c7f95}
+#requires{font-size:.78rem;margin-top:6px}
+.building #numbers{gap:5px;padding:9px 0;border-bottom:0}
+.building #numbers strong{font-size:clamp(1.25rem,1.65vw,1.85rem)}
+.building #numbers span,.building #baseline{font-size:.83rem}
+.building #baseline{color:#dce8f6;margin:10px 0 5px}
+.building #insight{margin:0;font-size:.83rem;color:var(--mint)}
+.building #insight.amber{color:var(--amber)}
+#effects{margin-bottom:15px}
+#effects p{font-size:.91rem;margin-top:7px}
+@media(max-width:1150px){#cam{padding-inline:10px;gap:5px}#cam .strip button{padding-inline:7px}}
+@media(max-width:590px){
+ .tabs #buildTab{grid-column:1/-1}
+ #cam .airnote{order:3;flex-basis:100%}
+ #cam .zoom button:not(#reset){display:block}
+ #cam .strip button{padding-inline:6px}
+ .building{padding:12px}
+ #builder select{font-size:1rem}
+ #hardware label{padding:8px 6px}
+ .editbar .strip button{font-size:.8rem}
+}
+@media(max-width:370px){.editbar .outline{padding-inline:5px}#hardware label{font-size:.78rem}.editbar .strip button{font-size:.73rem}}
