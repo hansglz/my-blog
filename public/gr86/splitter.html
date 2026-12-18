@@ -60,11 +60,8 @@ header .home-link:focus-visible{outline:2px solid #54e7cc;outline-offset:4px}
   <div id="probe" hidden></div>
   <div class="lower">
     <div id="legend"></div>
-    <div class="group camera" role="group" aria-label="Camera presets">
-      <button data-camera="orbit" title="Reset 3D view" aria-pressed="true"><i data-icon="orbit"></i>3D</button>
-      <button data-camera="side" aria-pressed="false">Side</button>
-      <button data-camera="top" aria-pressed="false">Top</button>
-      <button data-camera="rear" aria-pressed="false">Rear</button>
+    <div class="group camera" role="group" aria-label="Camera">
+      <button data-camera="orbit" title="Reset 3D view" aria-pressed="true"><i data-icon="orbit"></i>Reset view</button>
     </div>
     <button id="slice" class="glass" hidden><i data-icon="reset"></i>Recenter slice</button>
   </div>
@@ -116,7 +113,6 @@ header .home-link:focus-visible{outline:2px solid #54e7cc;outline-offset:4px}
   <div id="content"></div>
 </dialog>
 <template id="details">
-  <p class="notice" id="interaction"></p>
   <p class="notice">This earlier study uses the original smoothed trunk, without the deck repair in Rear aero. Compare setups within each study only. These are exploratory estimates from four steady OpenFOAM runs. The geometry is incomplete and the results have no wind tunnel or road validation. Use the comparisons to explore the model. Absolute loads and real vehicle performance remain uncertain.</p>
   <a class="runfile" href="GR86-OpenFOAM.zip" download><strong>Download OpenFOAM cases</strong><span>Geometry, solver settings, logs and force script · 1.7 MB ZIP</span></a>
   <h3>Where the shape comes from</h3>

@@ -124,11 +124,6 @@ function forces(){
     if(ids.every(i=>meta[i]))topline($('context'),meta,k,S)
     return
   }
-  if($('interaction')&&meta.split&&meta.wing&&meta.kit){
-    const sum=2*base.lift-meta.split.lift-meta.wing.lift, gain=base.lift-meta.kit.lift
-    const fmt=n=>(n*k).toFixed(1)+' '+S.force
-    $('interaction').textContent='Wing × splitter at '+round(S.mph*conversion())+' '+S.unit+' · Separate downforce gains total '+fmt(sum)+'. Together they add '+fmt(gain)+' vs baseline. Interaction '+fmt(gain-sum)+'. This result applies only to these four runs.'
-  }
   const delta=(a,b,vertical)=>id==='base'?'':'<strong>'+signed((a-b)*k)+' '+S.force+'</strong> '+(vertical?'lift':'drag')+' vs base'
   $('dragchange').innerHTML=delta(d.drag,base.drag,false)
   $('liftchange').innerHTML=delta(d.lift,base.lift,true)
@@ -262,12 +257,15 @@ $('compare').onclick=()=>{
     show('Wing and duckbill')
     return
   }
+  const sum=2*meta.base.lift-meta.split.lift-meta.wing.lift, gain=meta.base.lift-meta.kit.lift
+  const fmt=n=>(n*k).toFixed(1)+' '+S.force
   $('content').innerHTML='<p>Pressure forces at <b>'+round(S.mph*conversion())+' '+S.unit+'</b>. Select a row to load its simulation.</p>'+
     '<div class="comparerow comparehead"><span>Setup</span><span>Drag ('+S.force+')</span><span>Lift ('+S.force+')</span></div>'+
     ids.map(id=>{
       const m=meta[id],val=prop=>'<span>'+(prop==='lift'?signed(m[prop]*k):round(m[prop]*k))+'<small>'+(id==='base'?'Reference':signed((m[prop]-meta.base[prop])*k)+' vs base')+'</small></span>'
       return '<button class="comparerow" data-load="'+id+'" aria-pressed="'+(id===setup())+'"><span>'+names[id]+'</span>'+val('drag')+val('lift')+'</button>'
     }).join('')+
+    '<p class="notice"><b>Wing × splitter</b> · Separate downforce gains total '+fmt(sum)+'. Together they add '+fmt(gain)+' vs baseline. Interaction <b>'+fmt(gain-sum)+'</b>. This result applies only to these four runs.</p>'+
     '<p class="smallprint">Negative lift means downforce. The splitter alone is close to zero lift within the limits of this model. All figures exclude skin friction. '+(S.mph===100?'Each setup was solved at 100 mph.':'Loads scale with speed squared from 100 mph.')+'</p>'
   listen('load',id=>{changeCase(id);$('dialog').close()})
   show('Compare setups')
