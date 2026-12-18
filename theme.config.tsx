@@ -1,6 +1,6 @@
 import CustomHead from '#components/custom-head'
 import Link from 'next/link'
-import { FaGithub, FaRss, FaInstagram, FaTwitter } from 'react-icons/fa'
+import { FaGithub, FaInstagram, FaTwitter, FaYoutube } from 'react-icons/fa'
 
 // Fixed name and paths
 
@@ -42,10 +42,19 @@ const NextraThemeConfig = {
           href="https://instagram.com/zzz_hansglz"
           target="_blank"
           rel="noreferrer"
-          aria-label="Twitter"
+          aria-label="Instagram"
           className=""
         >
           <FaInstagram />
+        </Link>
+        <Link
+          href="https://www.youtube.com/@HansonTrack"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="YouTube"
+          className=""
+        >
+          <FaYoutube />
         </Link>
       </div>
       <small className="mt-32 block text-p-light dark:text-inherit">
