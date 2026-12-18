@@ -174,7 +174,6 @@ function initBuild(){
 
 function showResult(){
  let row=currentRow(),a=data.lab[row.after],b=data.lab[row.before],df=a.df-b.df,drag=a.drag-b.drag
- scene.speed(mph)
  if(isCustom())renderBuild()
  $('speed').textContent=(si?Math.round(mph*1.609344)+' km/h':mph+' mph')
  $('mph').setAttribute('aria-valuetext',$('speed').textContent)

@@ -1,12 +1,10 @@
-import {airflow} from './airflow.js'
 const $=id=>document.getElementById(id),canvas=$('car'),ctx=canvas.getContext('2d'),clamp=(n,l,h)=>Math.max(l,Math.min(n,h))
 const colors=[[55,45,170],[24,81,234],[24,170,254],[26,221,202],[206,235,201],[255,210,85],[255,115,43],[222,42,65]]
 const ramp=Array.from({length:2201},(_,i)=>{const t=i*7/2200,k=Math.min(6,t|0);return colors[k].map((v,j)=>Math.round(v+(colors[k+1][j]-v)*(t-k)))})
 const names={shell:'Body',plenum:'Closed hood',outletbay:'Vented hood',front:'Front wheels',rear:'Rear wheels',duck:'Duckbill',dive:'Dive planes',diffuser:'Rear diffuser',covers:'Rear covers',tunnel:'Tunnel panels',blade:'Splitter',dam:'Dam & rods',spats:'Spats',fences:'Endplates',sides:'Side splitters',he:'HE wing',bottom:'UCW bottom',swan:'UCW swan',matched:'UCW raised',adro:'ADRO',louver:'Louver fins'}
 const wing=['he','bottom','swan','matched','adro'],body=['shell','plenum','outletbay']
 export async function viewer(data,select){
- const air=airflow($('wind'))
- let modelMeshes=[],mode='model',focus='',meshes=[],cache=new Map(),request=0,depth,labels,cp,screen,frame,drag,az,el,zoom,x0,z0
+ let mode='model',focus='',meshes=[],cache=new Map(),request=0,depth,labels,cp,screen,frame,drag,az,el,zoom,x0,z0
  const read=async k=>{let r=await fetch('fields/'+k+'.bin');if(!r.ok)throw Error('Could not load '+k);return r.arrayBuffer()}
  function parse(buf,desc,pressure){
   return Object.entries(desc).map(([name,[offset,n,t,flip]])=>{
@@ -109,7 +107,6 @@ export async function viewer(data,select){
    }
   }
   ctx.putImageData(screen,0,0)
-  air.project(modelMeshes,{W,H,sc,a,b,c,s,x0,z0,depth})
  }
  function hit(e){
   if(!labels||canvas.hidden)return
@@ -147,20 +144,17 @@ export async function viewer(data,select){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.big'))$('full').click()})
  new ResizeObserver(queue).observe(canvas)
  reset()
- return {speed:air.speed,focus:k=>{focus=k;queue()},async set(k,style){
+ return {focus:k=>{focus=k;queue()},async set(k,style){
   let version=++request
-  air.clear();mode=style;let info=data.lab[k];$('probe').hidden=true;focus=''
-  if(style==='model'||style==='pressure'){
+  mode=style;let info=data.lab[k];$('probe').hidden=true;focus=''
+  if(style==='model'){
    const vent=k==='finevented'||info.hood==='open'
    const bay=k==='fineclosed'||info.hood==='closed'
    let active=[vent?'outletbay':bay?'plenum':'shell','front','rear',...info.parts]
    if(info.duck)active.push('duck')
    if(vent)active.push('louver')
-   const next=model.filter(m=>active.includes(m.name))
-   if(next.length!==modelMeshes.length||next.some((m,i)=>m!==modelMeshes[i]))modelMeshes=next
-  }
-  if(style==='model')meshes=modelMeshes
-  else if(style==='pressure'){
+   meshes=model.filter(m=>active.includes(m.name))
+  }else if(style==='pressure'){
    if(!cache.has(k)){
     meshes=[];ctx.clearRect(0,0,canvas.width,canvas.height);$('loading').hidden=false;$('loading').textContent='Reading surface pressures…'
     try{let buf=await read(k);if(version!==request)return

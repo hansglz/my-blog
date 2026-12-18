@@ -22,10 +22,8 @@ h1,h2{font:700 clamp(2.1rem,3.15vw,3.1rem)/1.15 Space;letter-spacing:-.052em;mar
 @media(max-width:1015px) and (min-width:871px),(max-width:625px){.top{flex-wrap:wrap}.top #switch{order:3;width:100%;background:none;border:0;padding:0;justify-content:center}.top #switch button{padding:4px 14px;font-size:.83rem}.top #switch[hidden]{display:none}#cam .strip button{padding-inline:6px}}
 @media(max-width:590px){#stage #fields.gap img{max-height:21vw}#stage #fields.gap figcaption{font-size:.72rem}.big #stage #fields.gap img{max-height:26vh}}
 
-#wind{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#probe,#loading{z-index:1}
 button:disabled,button:disabled:hover{opacity:.47;cursor:default;background:none;color:var(--pale)}
-.airnote{font-size:.8rem;color:#c1cede;text-align:center;flex:1}
+#cam{justify-content:center}
 #cam .strip button{padding-inline:10px}
 .building{padding:16px}
 .editbar,.choices,#hardware{display:grid;gap:7px}
@@ -53,7 +51,6 @@ button:disabled,button:disabled:hover{opacity:.47;cursor:default;background:none
 @media(max-width:1150px){#cam{padding-inline:10px;gap:5px}#cam .strip button{padding-inline:7px}}
 @media(max-width:590px){
  .tabs #buildTab{grid-column:1/-1}
- #cam .airnote{order:3;flex-basis:100%}
  #cam .zoom button:not(#reset){display:block}
  #cam .strip button{padding-inline:6px}
  .building{padding:12px}
