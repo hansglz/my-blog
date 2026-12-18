@@ -31,8 +31,21 @@ const themeScripts = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)]
 if (themeScripts.length !== 1) throw new Error('Expected a single next-themes bootstrap in index.html')
 const themeHash = createHash('sha256').update(themeScripts[0]).digest('base64')
 
+// Scope script loading to the two directories we publish, including on previews.
+// 'self' alone would allow any script served from the same origin.
+const { URL: siteURL, DEPLOY_URL, DEPLOY_PRIME_URL, SITE_NAME } = process.env
+const origins = new Set(['https://www.hansglz.com', 'https://hansglz.com'])
+for (const url of [siteURL, DEPLOY_URL, DEPLOY_PRIME_URL]) {
+  if (url) origins.add(new URL(url).origin)
+}
+if (SITE_NAME) origins.add(`https://${SITE_NAME}.netlify.app`)
+const scriptPaths = [...origins].flatMap(origin => [
+  `${origin}/_next/static/`,
+  `${origin}/gr86/`,
+])
+
 await writeFile('out/_headers', `/*
-  Content-Security-Policy: script-src 'self' https://sight.aozaki.cc/app.js 'sha256-${themeHash}'
+  Content-Security-Policy: script-src ${scriptPaths.join(' ')} https://sight.aozaki.cc/app.js 'sha256-${themeHash}'
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
