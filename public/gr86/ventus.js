@@ -83,8 +83,8 @@ function renderBuild(){
  $('startCar').value=customRow[side()]
  $('wing').value=model.wingOf(spec)||''
  $('hood').value=spec.hood
- $('[data-edit]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.edit===+before))
- $('[data-piece]').forEach(b=>{
+ $$('[data-edit]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.edit===+before))
+ $$('[data-piece]').forEach(b=>{
   const k=b.dataset.piece
   b.checked=k==='duck'?spec.duck:spec.parts.includes(k)
  })
@@ -112,7 +112,7 @@ function buildResults(a,b){
 function refreshBuild(save=true){
  group=-1;focus=''
  panel(true)
- $('[data-group]').forEach(b=>b.setAttribute('aria-pressed',false))
+ $$('[data-group]').forEach(b=>b.setAttribute('aria-pressed',false))
  customRow={}
  for(const key of ['before','after']){
   const {id,load}=model.solve(builds[key])
@@ -169,7 +169,7 @@ function initBuild(){
   const {before,after}=currentRow()
   startBuild(before,after)
  }
- $('[data-edit]').forEach(b=>b.onclick=()=>{before=!!+b.dataset.edit;focus='';showResult();show('model')})
+ $$('[data-edit]').forEach(b=>b.onclick=()=>{before=!!+b.dataset.edit;focus='';showResult();show('model')})
 }
 
 function showResult(){
@@ -231,7 +231,7 @@ function focusPart(k){
 }
 function show(m){
  let {after:o,before:b}=currentRow()
- for(const btn of $('[data-mode]')){
+ for(const btn of $$('[data-mode]')){
   const view=btn.dataset.mode
   btn.disabled=view==='pressure'?!!data.lab[before?b:o].estimated:view!=='model'&&!!(data.lab[o].estimated||data.lab[b].estimated)
   btn.title=btn.disabled?'Requires saved CFD for the displayed setup'+(view==='pressure'?'':'s'):''
@@ -310,7 +310,7 @@ async function start(){
    const speed=Number(params.get('mph'))
    if(Number.isInteger(speed)&&speed>=40&&speed<=150)$('mph').value=mph=speed
    si=params.get('unit')==='si'
-   $('[data-unit]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.unit===(si?'si':'us')))
+   $$('[data-unit]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.unit===(si?'si':'us')))
    startBuild(params.get('from'),params.get('to'),false)
   }
  }
